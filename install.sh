@@ -4,7 +4,7 @@
 set -e
 IP="$1"
 [[ -n "$IP" ]] || { echo "usage: $0 <panel-ip>"; exit 1; }
-HERE="${0:A:h}"; CFG="$HERE/panels/$IP"; KEY=~/.ssh/brillaxa_ed25519
+HERE="${0:A:h}"; CFG="$HERE/panels/$IP"; KEY=${BRILLAXA_KEY:-$HOME/.ssh/brillaxa_ed25519}
 [[ -f "$CFG/config.js" ]] || { echo "No $CFG/config.js. Run ./setup.sh first."; exit 1; }
 P(){ ssh -i $KEY -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=8 root@"$IP" "$@"; }
 
