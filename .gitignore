@@ -1,0 +1,5 @@
+panels/
+*.raw
+*.png
+__pycache__/
+.DS_Store
